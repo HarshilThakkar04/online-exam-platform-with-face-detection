@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Subject - Start Test</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    {% load static %}
+    <style>
+      :root {
+        --primary: #388e3c;
+        --primary-dark: #2e7d32;
+        --primary-light: #4caf50;
+        --primary-lighter: #66bb6a;
+        --bg1: #e8f5e9;
+        --bg2: #c8e6c9;
+        --bg3: #a5d6a7;
+        --card-bg-glass: rgba(255, 255, 255, 0.85);
+        --card-bg-glass-hover: rgba(255, 255, 255, 0.92);
+        --shadow: 0 8px 32px rgba(56, 142, 60, 0.15);
+        --shadow-hover: 0 12px 48px rgba(56, 142, 60, 0.25),
+          0 4px 24px rgba(56, 142, 60, 0.22);
+      }
+      body {
+        font-family: "Poppins", "Inter", Arial, sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        position: relative;
+        overflow-x: hidden;
+      }
+      .wave-bg {
+        position: absolute;
+        top: 3rem;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .bg-svg-corner {
+        position: fixed;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .bg-svg-corner.tl {
+        top: 0;
+        left: 0;
+        width: 420px;
+        height: 320px;
+      }
+      .bg-svg-corner.br {
+        bottom: 0;
+        right: 0;
+        width: 520px;
+        height: 320px;
+      }
+      /* Navbar */
+      .glass-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(56, 142, 60, 0.75);
+        box-shadow: 0 8px 32px 0 rgba(56, 142, 60, 0.18);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        transition: background 0.3s, box-shadow 0.3s;
+      }
+      .glass-navbar .navbar-brand {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #fff !important;
+        letter-spacing: 1.2px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: transform 0.18s, filter 0.18s;
+      }
+      .glass-navbar .navbar-brand:hover {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 12px rgba(200, 230, 201, 0.8));
+      }
+      .glass-navbar .logo-svg {
+        width: 2.1rem;
+        height: 2.1rem;
+        margin-right: 0.3rem;
+        transition: transform 0.18s, filter 0.18s;
+      }
+      .glass-navbar .nav-link {
+        color: #fff !important;
+        font-weight: 700;
+        font-size: 1.08rem;
+        letter-spacing: 0.5px;
+        margin-left: 1.2rem;
+        margin-right: 0.2rem;
+        border-radius: 1rem;
+        padding: 0.5rem 1.1rem;
+        transition: all 0.25s ease;
+        position: relative;
+        display: inline-block;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+      }
+      .glass-navbar .nav-link::after {
+        content: "";
+        display: block;
+        position: absolute;
+        left: 50%;
+        bottom: 0.2rem;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-light) 0%,
+          var(--primary-lighter) 100%
+        );
+        border-radius: 2px;
+        transition: width 0.22s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+          left 0.22s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      }
+      .glass-navbar .nav-link:hover::after,
+      .glass-navbar .nav-link.active::after {
+        width: 80%;
+        left: 10%;
+      }
+      .glass-navbar .nav-link.active,
+      .glass-navbar .nav-link:focus,
+      .glass-navbar .nav-link:hover {
+        color: #fff !important;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+        text-decoration: none;
+      }
+      .theme-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.3rem;
+        color: #b3e0ff !important;
+        margin-left: 1.2rem;
+        transition: color 0.2s, transform 0.18s;
+      }
+      .theme-toggle:hover {
+        color: #1251a3;
+        transform: scale(1.13);
+      }
+      /* Header */
+      .subject-header {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-family: "Poppins", "Inter", Arial, sans-serif;
+        text-shadow: 0 4px 20px rgba(56, 142, 60, 0.4);
+        letter-spacing: 0.8px;
+        animation: fadeInUp 0.8s ease-out;
+      }
+      /* Grid */
+      .subject-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        max-width: 1200px;
+        margin:  auto;
+        margin-top: rem;
+        padding: 0 1.5rem;
+        animation: fadeInUp 1s ease-out 0.2s both;
+      }
+      /* Card */
+      .subject-card {
+        background: var(--card-bg-glass);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2.2rem 1.2rem 1.5rem 1.2rem;
+        transition: box-shadow 0.18s, transform 0.18s, background 0.3s;
+        cursor: pointer;
+        border: none;
+        min-height: 170px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(40px);
+        animation: fadeInUp 0.7s forwards;
+        animation-delay: calc(0.15s + var(--i, 0) * 0.08s);
+        position: relative;
+        backdrop-filter: blur(10px);
+      }
+      .subject-card:hover,
+      .subject-card:focus {
+        box-shadow: var(--shadow-hover);
+        transform: scale(1.05) translateY(-5px);
+        background: var(--card-bg-glass-hover);
+        outline: none;
+      }
+      .subject-icon {
+        font-size: 2.3rem;
+        color: var(--primary);
+        margin-bottom: 1.1rem;
+        transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+          color 0.2s;
+      }
+      .subject-card:hover .subject-icon {
+        transform: scale(1.18) rotate(-8deg);
+        color: var(--primary-dark);
+        animation: bounce 0.5s;
+      }
+      .subject-name {
+        font-size: 1.18rem;
+        font-weight: 600;
+        color: var(--primary-dark);
+        letter-spacing: 0.2px;
+        font-family: "Poppins", "Inter", Arial, sans-serif;
+        text-shadow: 0 2px 12px rgba(56, 142, 60, 0.3);
+        transition: color 0.18s, text-shadow 0.18s;
+        text-decoration: underline;
+        text-decoration-color: var(--primary-light);
+        text-underline-offset: 4px;
+      }
+      
+      .subject-card {
+        text-decoration: none !important;
+      }
+      
+      .subject-card:hover,
+      .subject-card:focus {
+        text-decoration: none !important;
+      }
+      .subject-card:hover .subject-name,
+      .subject-card:focus .subject-name {
+        color: var(--primary-dark);
+        text-shadow: 0 4px 18px rgba(56, 142, 60, 0.8), 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+      /* Responsive */
+      @media (max-width: 600px) {
+        .subject-header {
+          font-size: 1.3rem;
+          margin-top: 1.2rem;
+          margin-bottom: 1.2rem;
+        }
+        .subject-card {
+          padding: 1.2rem 0.5rem 1rem 0.5rem;
+          min-height: 120px;
+        }
+        .subject-icon {
+          font-size: 1.5rem;
+          margin-bottom: 0.7rem;
+        }
+        .subject-name {
+          font-size: 1rem;
+        }
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 0.7rem 1rem;
+        }
+        .navbar-links {
+          gap: 1.2rem;
+        }
+      }
+      /* Footer */
+      .footer {
+        width: 100%;
+        background: var(--card-bg-light);
+        color: var(--text-light);
+        text-align: center;
+        padding: 1.2rem 0 0.7rem 0;
+        font-size: 1rem;
+        margin-top: 2.5rem;
+        border-top: 1px solid #e3e3e3;
+        z-index: 2;
+        position: relative;
+        transition: background 0.4s, color 0.4s;
+      }
+      .footer a {
+        color: var(--primary);
+        margin: 0 1.1rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .footer a:hover {
+        color: #1251a3;
+      }
+      body.dark .footer {
+        background: var(--card-bg-dark);
+        color: var(--text-dark);
+      }
+      body.dark .footer a {
+        color: #90caf9;
+      }
+      .custom-navbar {
+        position: static;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 2.2rem;
+        background: rgba(56, 142, 60, 0.75);
+        box-shadow: 0 8px 32px 0 rgba(56, 142, 60, 0.18);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        margin-bottom: 1.2rem;
+        transition: background 0.3s, box-shadow 0.3s;
+      }
+      .navbar-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 0.5px;
+      }
+      .navbar-logo i {
+        font-size: 1.7rem;
+        color: #fff;
+        filter: drop-shadow(0 0 8px rgba(200, 230, 201, 0.8));
+      }
+      .navbar-title {
+        font-family: "Poppins", "Inter", Arial, sans-serif;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 2px 8px #0008, 0 1px 0 #1976d2cc;
+      }
+      .navbar-center {
+        display: flex;
+        gap: 2.2rem;
+        align-items: center;
+      }
+      .nav-link {
+        color: #fff !important;
+        font-weight: 700;
+        font-size: 1.08rem;
+        text-decoration: none;
+        position: relative;
+        padding: 0.5rem 1.1rem;
+        border-radius: 1rem;
+        transition: all 0.25s ease;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      }
+      .nav-link::after {
+        content: "";
+        display: block;
+        position: absolute;
+        left: 50%;
+        bottom: 0.2rem;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-light) 0%,
+          var(--primary-lighter) 100%
+        );
+        border-radius: 2px;
+        transition: width 0.22s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+          left 0.22s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      }
+      .nav-link:hover,
+      .nav-link:focus {
+        color: #fff !important;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+        text-decoration: none;
+      }
+      .nav-link:hover::after,
+      .nav-link:focus::after {
+        width: 80%;
+        left: 10%;
+      }
+      .theme-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.4rem;
+        color: #b3e0ff;
+        margin-left: 1.2rem;
+        transition: color 0.2s, transform 0.18s;
+        display: flex;
+        align-items: center;
+      }
+      .theme-toggle:hover {
+        color: #fff;
+        transform: scale(1.13);
+      }
+      .navbar-left,
+      .navbar-center,
+      .navbar-right {
+        display: flex;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .custom-navbar {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 0.7rem 1rem;
+        }
+        .navbar-center {
+          justify-content: center;
+          gap: 1.2rem;
+          margin: 0.5rem 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .custom-navbar {
+          padding: 0.5rem 0.5rem;
+        }
+        .navbar-logo {
+          font-size: 1.1rem;
+        }
+        .navbar-logo i {
+          font-size: 1.2rem;
+        }
+        .navbar-center {
+          gap: 0.7rem;
+        }
+        .nav-link {
+          font-size: 0.98rem;
+          padding: 0.15rem 0.2rem;
+        }
+        .theme-toggle {
+          font-size: 1.1rem;
+          margin-left: 0.5rem;
+        }
+      }
+      .main-content {
+        margin-top: 90px;
+      }
+      @media (max-width: 900px) {
+        .main-content {
+          margin-top: 110px;
+        }
+      }
+      @media (max-width: 600px) {
+        .main-content {
+          margin-top: 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wave-bg">
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 1440 600"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        style="position: absolute; top: 0; left: 0; z-index: 0"
+      >
+        <defs>
+          <linearGradient id="waveGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4CAF50" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#388E3C" stop-opacity="0.18" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#waveGradient)">
+          <animate
+            attributeName="d"
+            dur="8s"
+            repeatCount="indefinite"
+            values="M0,320L60,293.3C120,267,240,213,360,197.3C480,181,600,203,720,229.3C840,256,960,288,1080,288C1200,288,1320,256,1380,240L1440,224L1440,600L1380,600C1320,600,1200,600,1080,600C960,600,840,600,720,600C600,600,480,600,360,600C240,600,120,600,60,600L0,600Z;M0,320L80,340C160,360,320,400,480,380C640,360,800,320,960,300C1120,280,1280,320,1360,340L1440,360L1440,600L1360,600C1280,600,1120,600,960,600C800,600,640,600,480,600C320,600,160,600,80,600L0,600Z;M0,320L60,293.3C120,267,240,213,360,197.3C480,181,600,203,720,229.3C840,256,960,288,1080,288C1200,288,1320,256,1380,240L1440,224L1440,600L1380,600C1320,600,1200,600,1080,600C960,600,840,600,720,600C600,600,480,600,360,600C240,600,120,600,60,600L0,600Z"
+          />
+        </path>
+      </svg>
+      <div
+        class="bubble"
+        style="
+          left: 6vw;
+          bottom: 20vh;
+          width: 38px;
+          height: 38px;
+          background: #4caf50;
+          position: absolute;
+          border-radius: 50%;
+          opacity: 0.18;
+          filter: blur(2px);
+          z-index: 1;
+        "
+      ></div>
+      <div
+        class="bubble"
+        style="
+          left: 60vw;
+          bottom: 22vh;
+          width: 30px;
+          height: 30px;
+          background: #4caf50;
+          position: absolute;
+          border-radius: 50%;
+          opacity: 0.15;
+          filter: blur(2px);
+          z-index: 1;
+        "
+      ></div>
+      <div
+        class="bubble"
+        style="
+          left: 40vw;
+          bottom: 12vh;
+          width: 28px;
+          height: 28px;
+          margin-left: 4rem;
+          background: #388e3c;
+          position: absolute;
+          border-radius: 50%;
+          opacity: 0.10;
+          filter: blur(2px);
+          z-index: 1;
+          box-shadow: 0 0 24px 8px rgba(76, 175, 80, 0.5),
+            0 0 12px 4px rgba(255, 255, 255, 0.5);
+        "
+      ></div>
+    </div>
+    <nav class="navbar custom-navbar">
+      <div class="navbar-left">
+        <span class="navbar-logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span class="navbar-title">Student Management</span>
+        </span>
+      </div>
+      <div class="navbar-center">
+        <a href="/" class="nav-link">Home</a>
+        <a href="{% url 'login' %}" class="nav-link">Login</a>
+        <a href="{% url 'register' %}" class="nav-link">Register</a>
+        <a href="{% url 'exam-history' %}" class="nav-link"
+          ><i class="fas fa-history me-1"></i>History</a
+        >
+      </div>
+    </nav>
+    <style>
+      .main-content {
+        margin-top: 30px;
+      }
+      @media (max-width: 900px) {
+        .main-content {
+          margin-top: 30px;
+        }
+      }
+      @media (max-width: 600px) {
+        .main-content {
+          margin-top: 30px;
+        }
+      }
+    </style>
+    <div class="main-content">
+      <div class="subject-header">Select a Subject to Start Test</div>
+      <div class="subject-grid">
+        <a
+          href="{% url 'test-rules' 1 %}"
+          class="subject-card"
+          tabindex="0"
+          style="--i: 0"
+        >
+          <i class="fas fa-code subject-icon" aria-hidden="true"></i>
+          <span class="tooltip">Start C Test</span>
+          <div class="subject-name">C</div>
+        </a>
+        <a
+          href="{% url 'test-rules' 2 %}"
+          class="subject-card"
+          tabindex="0"
+          style="--i: 1"
+        >
+          <i class="fas fa-laptop-code subject-icon" aria-hidden="true"></i>
+          <span class="tooltip">Start C++ Test</span>
+          <div class="subject-name">C++</div>
+        </a>
+        <a
+          href="{% url 'test-rules' 3 %}"
+          class="subject-card"
+          tabindex="0"
+          style="--i: 2"
+        >
+          <i class="fab fa-python subject-icon" aria-hidden="true"></i>
+          <span class="tooltip">Start Python Test</span>
+          <div class="subject-name">Python</div>
+        </a>
+        <a
+          href="{% url 'test-rules' 4 %}"
+          class="subject-card"
+          tabindex="0"
+          style="--i: 3"
+        >
+          <i class="fas fa-database subject-icon" aria-hidden="true"></i>
+          <span class="tooltip">Start Database Test</span>
+          <div class="subject-name">Database</div>
+        </a>
+        <a
+          href="{% url 'test-rules' 5 %}"
+          class="subject-card"
+          tabindex="0"
+          style="--i: 4"
+        >
+          <i class="fas fa-server subject-icon" aria-hidden="true"></i>
+          <span class="tooltip">Start DBMS Test</span>
+          <div class="subject-name">DBMS</div>
+        </a>
+        <a
+          href="{% url 'test-rules' 6 %}"
+          class="subject-card"
+          tabindex="0"
+          style="--i: 5"
+        >
+          <i class="fab fa-java subject-icon" aria-hidden="true"></i>
+          <span class="tooltip">Start Java Test</span>
+          <div class="subject-name">Java</div>
+        </a>
+        <a
+          href="{% url 'test-rules' 7 %}"
+          class="subject-card"
+          tabindex="0"
+          style="--i: 6"
+        >
+          <i class="fab fa-js-square subject-icon" aria-hidden="true"></i>
+          <span class="tooltip">Start JavaScript Test</span>
+          <div class="subject-name">JavaScript</div>
+        </a>
+      </div>
+    </div>
+    <script>
+      // Theme toggle
+      const themeToggle = document.getElementById("themeToggle");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+      function setTheme(dark) {
+        document.body.classList.toggle("dark", dark);
+        themeToggle.innerHTML = dark
+          ? '<i class="fas fa-sun"></i>'
+          : '<i class="fas fa-moon"></i>';
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      }
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme) setTheme(savedTheme === "dark");
+      else setTheme(prefersDark);
+      themeToggle.onclick = () =>
+        setTheme(!document.body.classList.contains("dark"));
+      // Animate cards on load
+      window.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".subject-card").forEach((el, i) => {
+          el.style.setProperty("--i", i);
+        });
+      });
+    </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Test - {{ subject.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {% load static %}
+    <style>
+        :root {
+            --primary: #388e3c;
+            --primary-dark: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-lighter: #66bb6a;
+            --bg1: #e8f5e9;
+            --bg2: #c8e6c9;
+            --bg3: #a5d6a7;
+            --card-bg-glass: rgba(255, 255, 255, 0.85);
+            --card-bg-glass-hover: rgba(255, 255, 255, 0.92);
+            --shadow: 0 8px 32px rgba(56, 142, 60, 0.15);
+            --shadow-hover: 0 12px 48px rgba(56, 142, 60, 0.25),
+              0 4px 24px rgba(56, 142, 60, 0.22);
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            font-family: 'Poppins', 'Inter', Arial, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* test page styles below */
+        .test-outer {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .test-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+            text-align: center;
+            text-shadow: 0 2px 12px rgba(56, 142, 60, 0.3);
+        }
+        .test-card {
+            background: var(--card-bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 1.5rem 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+        .form-check-label {
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+        .form-check-input:focus {
+            border-color: #7c4dff;
+            box-shadow: 0 0 0 0.15rem #7c4dff55;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            border: none;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1.18rem;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(56, 142, 60, 0.3);
+            padding: 1rem 2.5rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        .btn-submit:hover, .btn-submit:focus {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 24px rgba(56, 142, 60, 0.4), 0 2px 8px rgba(56, 142, 60, 0.6);
+            color: #fff;
+        }
+        #timer {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            display: inline-block;
+            box-shadow: 0 4px 16px rgba(56, 142, 60, 0.15);
+        }
+    </style>
+</head>
+<body>
+<div class="test-outer">
+    <div class="test-title">{{ subject.name }} Test</div>
+    <!-- Removed webcam preview and face detection code from the test page -->
+    <form method="post" action="{% url 'submit-test' %}" id="testForm" style="width:100%;max-width:900px;">
+        {% csrf_token %}
+        <div class="text-center"><div id="timer" class="mb-4" style="display:none;"></div></div>
+        {% for question in questions %}
+        <div class="test-card">
+            <div class="question-title">Q{{ forloop.counter }}. {{ question.text }}</div>
+            {% for option in question.options.all %}
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}_opt{{ option.id }}" value="{{ option.id }}">
+                <label class="form-check-label" for="q{{ question.id }}_opt{{ option.id }}">
+                    {{ option.text }}
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <div class="text-center">
+            <button type="submit" class="btn btn-submit btn-lg">Submit Test</button>
+        </div>
+    </form>
+</div>
+<!-- Removed webcam preview and face detection code from the test page -->
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Timer logic: 1 minute countdown, auto-submit on timeout
+document.addEventListener('DOMContentLoaded', function() {
+    var timerDiv = document.getElementById('timer');
+    var form = document.getElementById('testForm');
+    var totalSeconds = 60; // 1 minute
+    timerDiv.style.display = 'inline-block';
+    function updateTimer() {
+        var min = Math.floor(totalSeconds / 60);
+        var sec = totalSeconds % 60;
+        timerDiv.textContent = 'Time Left: ' + min + ':' + (sec < 10 ? '0' : '') + sec;
+        if (totalSeconds <= 0) {
+            timerDiv.textContent = 'Time is up! Submitting...';
+            form.submit();
+        } else {
+            totalSeconds--;
+            setTimeout(updateTimer, 1000);
+        }
+    }
+    updateTimer();
+});
+</script>
+</body>
+</html> 

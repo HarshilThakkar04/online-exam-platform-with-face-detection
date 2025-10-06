@@ -1,0 +1,173 @@
+subject,question_text,option_a,option_b,option_c,option_d,correct_option
+Python,What is a list in Python?,Array,Dict,List,Tuple,c
+Java,What does JVM stand for?,Java Virtual Machine,Java Vendor,Java Volatile,Java Value,a
+Database,Which SQL command is used to retrieve data?,INSERT,SELECT,UPDATE,DELETE,b
+C++,Which of these is a correct way to declare a variable?,int 1x,int x,int-x,1int,b
+DBMS,Which is a type of database model?,Hierarchical,Procedural,Functional,Modular,a
+Python,Which keyword is used to define a function in Python?,def,func,define,lambda,a
+Python,What is the output of print(3*'ab')?,ab ab ab,ababab,ab3,Error,b
+Python,Which of these is a mutable data type?,tuple,str,list,int,c
+Python,"What does len([1,2,3]) return?",2,3,1,0,b
+Python,Which symbol is used for comments in Python?,//,#,<!-->,--,b
+Java,Which method is the entry point of a Java program?,start(),main(),run(),init(),b
+Java,Which of these is not a Java keyword?,static,Boolean,void,private,b
+Java,Which operator is used for concatenation in Java?,+,.,&,::,a
+Java,Which of these is a valid identifier?,1var,var_1,var-1,1_var,b
+Java,Which package contains Scanner class?,java.util,java.io,java.lang,java.net,a
+Database,Which of these is a NoSQL database?,MySQL,PostgreSQL,MongoDB,Oracle,c
+Database,Which command is used to remove a table?,DROP,DELETE,REMOVE,ERASE,a
+Database,Which of these is a DDL command?,SELECT,INSERT,UPDATE,CREATE,d
+Database,Which of these is a primary key property?,Unique,Nullable,Duplicate,Optional,a
+Database,Which SQL clause is used to sort results?,ORDER BY,GROUP BY,SORT BY,HAVING,a
+C++,Which of these is not a C++ data type?,int,float,real,double,c
+C++,Which symbol is used for single line comments?,//,#,<!-->,/*,a
+C++,Which of these is used to create an object?,class,struct,new,object,c
+C++,Which of these is the correct file extension for C++ source files?,.c,.cpp,.java,.py,b
+C++,Which of these is not a loop structure in C++?,for,while,repeat,do,c
+DBMS,Which of these is not a DBMS?,MySQL,Oracle,Windows,PostgreSQL,c
+DBMS,Which language is used to define database structure?,DML,DDL,DCL,TCL,b
+DBMS,Which of these is a constraint in DBMS?,PRIMARY KEY,SECONDARY KEY,FOREIGN VALUE,UNIQUE VALUE,a
+DBMS,Which of these is not a normalization form?,1NF,2NF,3NF,4NFN,d
+DBMS,Which of these is used to uniquely identify a record?,Primary Key,Foreign Key,Composite Key,Alternate Key,a
+C,Which of the following is a valid C variable name?,int,main,1var,var_1,d
+C,Which function is used to print output in C?,cout,print,printf,Console.WriteLine,c
+C,Which header file is required for printf()?,stdio.h,conio.h,math.h,stdlib.h,a
+C,What is the size of int in C (on most systems)?,2 bytes,4 bytes,8 bytes,16 bytes,b
+C,Which operator is used to get the address of a variable?,*,&,%,#,b
+C,Which of the following is a loop structure in C?,for,while,do,All of the above,d
+C,Which keyword is used to declare a constant in C?,const,constant,define,static,a
+C,Which of the following is not a valid data type in C?,int,float,real,char,c
+C,Which function is used to read input from user in C?,scanf,getchar,gets,All of the above,d
+C,Which symbol is used to end a statement in C?,.,",",;,?,b
+C++,Which of the following is used for input in C++?,cin,scanf,read,input,a
+C++,Which of these is not a valid access specifier in C++?,public,private,protected,package,d
+C++,Which of these is used to define a class in C++?,class,struct,object,define,a
+C++,Which of these is used for inheritance in C++?,extends,implements,inherits,interface,a
+C++,Which of these is not a C++ operator?,+,*,%,@,d
+C++,Which of these is used to allocate memory dynamically in C++?,malloc,new,alloc,calloc,b
+C++,Which of these is not a C++ loop?,for,while,repeat,do-while,c
+C++,Which of these is used to end a statement in C++?,.,",",;,?,b
+C++,Which of these is used to access members of a class in C++?,.,->,::,All of the above,d
+C++,Which of these is not a C++ keyword?,class,struct,object,private,c
+Python,Which of these is not a Python data type?,list,tuple,array,dict,c
+Python,Which of these is used to start a for loop in Python?,for,while,do,loop,a
+Python,Which of these is used to import a module in Python?,import,include,require,using,a
+Python,Which of these is not a valid Python variable name?,1var,var_1,var-1,_var,c
+Python,Which of these is used to define a class in Python?,class,def,struct,object,a
+Python,Which of these is used to handle exceptions in Python?,try,catch,except,handle,c
+Python,Which of these is used to create a list in Python?,[],(),{},<>,a
+Python,Which of these is not a Python keyword?,def,class,lambda,define,d
+Python,Which of these is used to get the length of a list?,len(),length(),count(),size(),a
+Python,Which of these is used to comment a single line in Python?,//,#,<!-->,--,b
+Java,Which of these is not a Java primitive type?,int,float,boolean,String,d
+Java,Which of these is used to create an object in Java?,new,create,object,make,a
+Java,Which of these is not a Java access modifier?,public,private,protected,package,d
+Java,Which of these is used to define a class in Java?,class,struct,object,define,a
+Java,Which of these is used for inheritance in Java?,extends,implements,inherits,interface,a
+Java,Which of these is not a Java operator?,+,*,%,@,d
+Java,Which of these is used to allocate memory in Java?,malloc,new,alloc,calloc,b
+Java,Which of these is not a Java loop?,for,while,repeat,do-while,c
+Java,Which of these is used to end a statement in Java?,.,",",;,?,b
+Java,Which of these is used to access members of a class in Java?,.,->,::,All of the above,a
+Database,Which of these is not a database?,MySQL,Oracle,Windows,PostgreSQL,c
+Database,Which of these is used to define a primary key?,PRIMARY KEY,SECONDARY KEY,FOREIGN VALUE,UNIQUE VALUE,a
+Database,Which of these is not a SQL command?,SELECT,INSERT,UPDATE,PRINT,d
+Database,Which of these is used to join tables?,JOIN,MERGE,UNION,INTERSECT,a
+Database,Which of these is not a SQL clause?,WHERE,ORDER BY,GROUP BY,PRINT,d
+Database,Which of these is used to group results?,GROUP BY,ORDER BY,SORT BY,HAVING,a
+Database,Which of these is not a SQL data type?,INT,VARCHAR,CHAR,STRING,d
+Database,Which of these is used to remove duplicate rows?,DISTINCT,UNIQUE,REMOVE,DELETE,a
+Database,Which of these is not a SQL function?,COUNT,SUM,AVG,PRINT,d
+Database,Which of these is used to limit results?,LIMIT,TOP,ROWNUM,All of the above,d
+DBMS,Which of these is not a DBMS language?,DML,DDL,HTML,DCL,c
+DBMS,Which of these is used to ensure data integrity?,Constraints,Keys,Indexes,All of the above,d
+DBMS,Which of these is not a DBMS property?,Atomicity,Consistency,Isolation,Redundancy,d
+DBMS,Which of these is used to remove redundancy?,Normalization,Denormalization,Indexing,Partitioning,a
+DBMS,Which of these is not a DBMS architecture?,1-tier,2-tier,3-tier,4-tier,d
+DBMS,Which of these is used to define relationships?,Foreign Key,Primary Key,Composite Key,Alternate Key,a
+DBMS,Which of these is not a DBMS operation?,Insert,Update,Delete,Print,d
+DBMS,Which of these is used to control access?,DCL,DDL,DML,TCL,a
+DBMS,Which of these is not a DBMS constraint?,Primary Key,Foreign Key,Unique,Secondary Key,d
+DBMS,Which of these is used to recover data?,Backup,Restore,Delete,Update,b
+JavaScript,Which of these is used to declare a variable in JS?,var,let,const,All of the above,d
+JavaScript,Which of these is not a JavaScript keyword?,var,let,const,integer,d
+JavaScript,Which of these is a JavaScript data type?,Number,Boolean,String,All of the above,d
+JavaScript,Which of these is used to define a function in JS?,function,def,define,lambda,a
+JavaScript,Which of these is used to comment a single line in JS?,//,#,<!-->,--,a
+JavaScript,Which of these is not a JS operator?,+,*,%,@,d
+JavaScript,Which of these is used to concatenate strings in JS?,+,.,&,::,a
+JavaScript,Which of these is not a JS loop?,for,while,repeat,do-while,c
+JavaScript,Which of these is used to access object properties in JS?,.,->,::,All of the above,a
+JavaScript,Which of these is not a JS data type?,Number,Boolean,String,Character,d
+C,Which keyword is used to exit from a loop in C?,break,continue,exit,stop,a
+C,Which of the following is a preprocessor directive?,#include,#define,#ifdef,All of the above,d
+C,Which function is used to compare two strings in C?,strcmp(),strcat(),strcpy(),strlen(),a
+C,Which of the following is not a valid identifier in C?,_var,2var,var2,var_2,b
+C,Which operator is used for increment in C?,++,--,+=,==,a
+C,Which of the following is used to allocate memory at runtime?,malloc(),scanf(),printf(),fopen(),a
+C,Which of the following is not a bitwise operator in C?,&,|,~,&&,d
+C,Which of the following is used to open a file in C?,fopen(),open(),file(),openfile(),a
+C,Which of the following is not a logical operator in C?,&&,||,!,& ,d
+C,Which of the following is used to declare a union in C?,union,struct,enum,class,a
+C++,Which of the following is used to define a namespace in C++?,namespace,package,using,import,a
+C++,Which of the following is not a type of constructor in C++?,Default,Parameterized,Copy,Virtual,d
+C++,Which of the following is used to access private members of a class?,Friend function,Public function,Protected function,Static function,a
+C++,Which of the following is not a valid STL container?,vector,list,queue,table,d
+C++,Which of the following is used for exception handling in C++?,try-catch,if-else,switch,for,a
+C++,Which of the following is not a valid C++ header file?,iostream,math.h,vector,stdio.h,d
+C++,Which of the following is used to inherit multiple classes in C++?,Multiple inheritance,Single inheritance,Multilevel inheritance,Hierarchical inheritance,a
+C++,Which of the following is not a valid C++ access specifier?,public,private,protected,internal,d
+C++,Which of the following is used to create a template in C++?,template,define,macro,struct,a
+C++,Which of the following is not a valid C++ operator?,+,*,%,===,d
+Python,Which of the following is used to create a dictionary?,{},[],(),<>,a
+Python,Which of the following is not a valid Python loop?,for,while,do,loop,c
+Python,Which of the following is used to get user input in Python?,input(),scanf(),gets(),read(),a
+Python,Which of the following is not a valid Python function?,print(),input(),scan(),len(),c
+Python,Which of the following is used to check the type of a variable?,type(),isinstance(),id(),len(),a
+Python,Which of the following is not a valid Python module?,math,random,os,system,d
+Python,Which of the following is used to remove an item from a list?,remove(),delete(),pop(),All of the above,d
+Python,Which of the following is not a valid Python string method?,upper(),lower(),capitalize(),reverse(),d
+Python,Which of the following is used to define a lambda function in Python?,lambda,def,function,fun,a
+Python,Which of the following is not a valid Python comparison operator?,==,!=,<=,=<,d
+Java,Which of the following is used to define an interface in Java?,interface,implements,extends,class,a
+Java,Which of the following is not a valid Java loop?,for,while,do,repeat,d
+Java,Which of the following is used to handle exceptions in Java?,try-catch,if-else,switch,for,a
+Java,Which of the following is not a valid Java data type?,int,float,real,boolean,c
+Java,Which of the following is used to create a thread in Java?,Thread,Runnable,Process,All of the above,d
+Java,Which of the following is not a valid Java access modifier?,public,private,protected,internal,d
+Java,Which of the following is used to import a package in Java?,import,include,using,require,a
+Java,Which of the following is not a valid Java keyword?,static,final,super,define,d
+Java,Which of the following is used to compare two strings in Java?,equals(),==,compare(),compareTo(),a
+Java,Which of the following is not a valid Java operator?,+,*,%,===,d
+Database,Which of the following is not a SQL aggregate function?,SUM,AVG,COUNT,MAXIMUM,d
+Database,Which of the following is used to remove all records from a table?,DELETE,DROP,TRUNCATE,REMOVE,c
+Database,Which of the following is not a valid SQL join?,INNER,OUTER,LEFT,UPPER,d
+Database,Which of the following is used to add a new column to a table?,ALTER,ADD,MODIFY,INSERT,a
+Database,Which of the following is not a valid SQL constraint?,PRIMARY KEY,FOREIGN KEY,UNIQUE,SECONDARY KEY,d
+Database,Which of the following is used to retrieve unique values?,DISTINCT,UNIQUE,SELECT,ALL,a
+Database,Which of the following is not a valid SQL clause?,WHERE,ORDER BY,GROUP BY,PRINT,d
+Database,Which of the following is used to change data in a table?,UPDATE,INSERT,ALTER,DELETE,a
+Database,Which of the following is not a valid SQL data type?,INT,VARCHAR,CHAR,STRING,d
+Database,Which of the following is used to combine the result of two queries?,UNION,JOIN,INTERSECT,MERGE,a
+DBMS,Which of the following is not a DBMS?,MySQL,Oracle,Windows,PostgreSQL,c
+DBMS,Which of the following is used to uniquely identify a record?,Primary Key,Foreign Key,Composite Key,Alternate Key,a
+DBMS,Which of the following is not a DBMS model?,Hierarchical,Network,Relational,Procedural,d
+DBMS,Which of the following is used to control concurrency in DBMS?,Locking,Indexing,Hashing,Partitioning,a
+DBMS,Which of the following is not a DBMS property?,Atomicity,Consistency,Isolation,Redundancy,d
+DBMS,Which of the following is used to define relationships?,Foreign Key,Primary Key,Composite Key,Alternate Key,a
+DBMS,Which of the following is not a DBMS operation?,Insert,Update,Delete,Print,d
+DBMS,Which of the following is used to control access?,DCL,DDL,DML,TCL,a
+DBMS,Which of the following is not a DBMS constraint?,Primary Key,Foreign Key,Unique,Secondary Key,d
+DBMS,Which of the following is used to recover data?,Backup,Restore,Delete,Update,b
+JavaScript,Which of the following is used to declare a constant in JS?,const,var,let,static,a
+JavaScript,Which of the following is not a JavaScript data type?,Number,Boolean,String,Float,d
+JavaScript,Which of the following is used to check the type of a variable in JS?,typeof,type,isType,checkType,a
+JavaScript,Which of the following is not a valid JS loop?,for,while,do,repeat,d
+JavaScript,Which of the following is used to convert a string to integer in JS?,parseInt(),parseFloat(),Number(),toString(),a
+JavaScript,Which of the following is not a valid JS event?,onclick,onhover,onload,onchange,b
+JavaScript,Which of the following is used to create an array in JS?,[],(),{},<>,a
+JavaScript,Which of the following is not a valid JS operator?,+,*,%,===,d
+JavaScript,Which of the following is used to define an anonymous function in JS?,function,def,lambda,anonymous,a
+JavaScript,Which of the following is not a valid JS keyword?,var,let,const,define,d
+
+

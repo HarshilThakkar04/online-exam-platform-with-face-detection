@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ subject.name }} Test Rules</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #388e3c;
+        --primary-dark: #2e7d32;
+        --primary-light: #4caf50;
+        --primary-lighter: #66bb6a;
+        --bg1: #e8f5e9;
+        --bg2: #c8e6c9;
+        --bg3: #a5d6a7;
+        --card-bg-glass: rgba(255, 255, 255, 0.85);
+        --card-bg-glass-hover: rgba(255, 255, 255, 0.92);
+        --shadow: 0 8px 32px rgba(56, 142, 60, 0.15);
+        --shadow-hover: 0 12px 48px rgba(56, 142, 60, 0.25),
+          0 4px 24px rgba(56, 142, 60, 0.22);
+      }
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        font-family: "Poppins", "Inter", Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow-x: hidden;
+      }
+      .wave-bg {
+        position: absolute;
+        top: 3rem;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .rules-card {
+        background: var(--card-bg-glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        border-radius: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        padding: 2.5rem 2.5rem 2rem 2.5rem;
+        max-width: 480px;
+        width: 100%;
+        margin: 2.5rem auto;
+        color: var(--primary-dark);
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+      }
+      .rules-title {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 1.2rem;
+        letter-spacing: 0.5px;
+      }
+      .rules-title i {
+        color: var(--primary-light);
+      }
+      .rules-list {
+        font-size: 1.08rem;
+        line-height: 1.7;
+        margin-bottom: 2.2rem;
+        padding-left: 1.2rem;
+        color: var(--primary-dark);
+      }
+      .subject-name {
+        color: #5b86e5;
+        font-weight: 600;
+        font-size: 1.18rem;
+        margin-bottom: 0.7rem;
+      }
+      .subject-name-inline {
+        color: #5b86e5;
+        font-weight: 700;
+        font-size: 1.15em;
+        margin-left: 0.3em;
+        display: inline;
+      }
+      .agree-btn {
+        background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+        border: none;
+        border-radius: 2rem;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(56, 142, 60, 0.3);
+        padding: 1rem 2.2rem;
+        width: 100%;
+        max-width: 260px;
+        transition: all 0.3s ease;
+        margin: 0 auto;
+        display: block;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+      .agree-btn:hover,
+      .agree-btn:focus {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 8px 24px rgba(56, 142, 60, 0.4), 0 2px 8px rgba(56, 142, 60, 0.6);
+        color: #fff;
+      }
+      
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wave-bg">
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 1440 600"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        style="position: absolute; top: 0; left: 0; z-index: 0"
+      >
+        <defs>
+          <linearGradient id="waveGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4CAF50" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#388E3C" stop-opacity="0.18" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#waveGradient)">
+          <animate
+            attributeName="d"
+            dur="8s"
+            repeatCount="indefinite"
+            values="M0,320L60,293.3C120,267,240,213,360,197.3C480,181,600,203,720,229.3C840,256,960,288,1080,288C1200,288,1320,256,1380,240L1440,224L1440,600L1380,600C1320,600,1200,600,1080,600C960,600,840,600,720,600C600,600,480,600,360,600C240,600,120,600,60,600L0,600Z;M0,320L80,340C160,360,320,400,480,380C640,360,800,320,960,300C1120,280,1280,320,1360,340L1440,360L1440,600L1360,600C1280,600,1120,600,960,600C800,600,640,600,480,600C320,600,160,600,80,600L0,600Z;M0,320L60,293.3C120,267,240,213,360,197.3C480,181,600,203,720,229.3C840,256,960,288,1080,288C1200,288,1320,256,1380,240L1440,224L1440,600L1380,600C1320,600,1200,600,1080,600C960,600,840,600,720,600C600,600,480,600,360,600C240,600,120,600,60,600L0,600Z"
+          />
+        </path>
+      </svg>
+      <div
+        class="bubble"
+        style="
+          left: 15vw;
+          bottom: 10vh;
+          width: 32px;
+          height: 32px;
+          background: #4caf50;
+          position: absolute;
+          border-radius: 50%;
+          opacity: 0.18;
+          filter: blur(2px);
+          z-index: 1;
+        "
+      ></div>
+      <div
+        class="bubble"
+        style="
+          left: 75vw;
+          bottom: 15vh;
+          width: 24px;
+          height: 24px;
+          background: #388e3c;
+          position: absolute;
+          border-radius: 50%;
+          opacity: 0.28;
+          filter: blur(2px);
+          z-index: 1;
+          box-shadow: 0 0 20px 6px rgba(76, 175, 80, 0.4);
+        "
+      ></div>
+    </div>
+    <form method="post" class="rules-card">
+      {% csrf_token %}
+      <div class="rules-title">
+        <i class="fas fa-exclamation-triangle fa-lg"></i>
+        Test Rules for Exam
+      </div>
+      <ul class="rules-list">
+        <li>
+          <b>Webcam required:</b> Student must turn on webcam (camera required).
+        </li>
+        <li><b>No distractions:</b> No one else should be in camera view.</li>
+        <li>
+          <b>Monitoring:</b> Tab switching, screen minimizing, or looking away
+          repeatedly will be tracked.
+        </li>
+        <li>
+          <b>Time-bound:</b> Test is time-bound. No pausing, reloading, or
+          retaking allowed.
+        </li>
+        <li>
+          <b>Integrity:</b> Stable internet required. Use of mobiles/books is
+          forbidden.
+        </li>
+      </ul>
+      <div
+        id="webcam-section"
+        style="text-align:center; margin-bottom:1.2rem;"
+      >
+        <button type="button" id="enable-camera-btn" class="btn btn-primary mb-3">Enable Camera</button>
+        <video id="webcam-preview" width="220" height="160" autoplay playsinline style="border-radius:0.7rem; background:#111a; display:none;"></video>
+        <div id="webcam-message" style="color:#ffb4b4; font-weight:600; margin-top:0.7rem;"></div>
+      </div>
+      <button type="submit" id="agree-btn" class="agree-btn mt-2">
+        <i class="fas fa-check-circle me-2"></i>I Agree, Start Test
+      </button>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", function () {
+        const video = document.getElementById("webcam-preview");
+        const btn = document.getElementById("agree-btn");
+        const msg = document.getElementById("webcam-message");
+        const enableBtn = document.getElementById("enable-camera-btn");
+        let stream = null;
+        let interval = null;
+        let detectionReady = false;
+        let model = null;
+        let blazefaceModel = null;
+
+        // Initial state
+        video.style.display = 'none';
+        msg.textContent = '';
+        btn.disabled = false;
+
+        // Enable camera button click handler
+        enableBtn.onclick = async function() {
+          enableBtn.style.display = 'none';
+          msg.textContent = "Starting camera...";
+          msg.style.color = "#ffd700";
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+            video.style.display = "block";
+            msg.textContent = "Loading detection models...";
+            msg.style.color = "#ffd700";
+            // Load models in parallel
+            const modelPromises = [];
+            if (!model) {
+              await tf.setBackend("webgl");
+              const detectorConfig = { runtime: "tfjs", refineLandmarks: true };
+              modelPromises.push(faceLandmarksDetection.createDetector(
+                faceLandmarksDetection.SupportedModels.MediaPipeFaceMesh,
+                detectorConfig
+              ).then(m => { model = m; }));
+            }
+            if (!blazefaceModel) {
+              modelPromises.push(blazeface.load().then(bm => { blazefaceModel = bm; }));
+            }
+            await Promise.all(modelPromises);
+            msg.textContent = "Detecting face...";
+            msg.style.color = "#ffd700";
+            interval = setInterval(async () => {
+              const blazefacePredictions = await blazefaceModel.estimateFaces(video, false);
+              if (blazefacePredictions.length === 1) {
+                // Now run FaceMesh for head pose
+                const predictions = await model.estimateFaces(video);
+                if (predictions.length === 1) {
+                  msg.textContent = "Face detected. You may proceed.";
+                  msg.style.color = "#36d1c4";
+                  detectionReady = true;
+                  btn.disabled = false;
+                } else {
+                  msg.textContent = "Face detected, but could not analyze head pose.";
+                  msg.style.color = "#ffd700";
+                  detectionReady = true;
+                  btn.disabled = false;
+                }
+              } else if (blazefacePredictions.length > 1) {
+                msg.textContent = "Multiple faces detected! Only one person should be visible.";
+                msg.style.color = "#ffb4b4";
+                detectionReady = false;
+                btn.disabled = true;
+              } else {
+                msg.textContent = "No face detected. Please ensure your face is visible to the camera.";
+                msg.style.color = "#ffb4b4";
+                detectionReady = false;
+                btn.disabled = true;
+              }
+            }, 1000);
+          } catch (err) {
+            video.style.display = "none";
+            msg.textContent = "Webcam not detected or permission denied. Please allow camera access to proceed.";
+            msg.style.color = "#ffb4b4";
+            detectionReady = false;
+          }
+        };
+
+
+        // Add form submission check
+        const form = document.querySelector("form.rules-card");
+        form.addEventListener("submit", function (e) {
+          if (!stream) {
+            e.preventDefault();
+            msg.textContent = '⚠️ Camera access is required to start the test. Please click "Enable Camera" first.';
+            msg.style.color = '#ff6b6b';
+            msg.style.fontSize = '1.1rem';
+            msg.style.fontWeight = '600';
+            msg.style.textAlign = 'center';
+            msg.style.padding = '0.8rem';
+            msg.style.backgroundColor = 'rgba(255, 107, 107, 0.1)';
+            msg.style.borderRadius = '0.5rem';
+            msg.style.border = '1px solid rgba(255, 107, 107, 0.3)';
+            enableBtn.style.display = 'inline-block';
+            enableBtn.style.animation = 'pulse 1.5s infinite';
+            document.getElementById('webcam-section').scrollIntoView({behavior: 'smooth'});
+            return;
+          }
+          if (!detectionReady) {
+            e.preventDefault();
+            msg.textContent = '📸 Please ensure your face is visible to the camera before starting the test.';
+            msg.style.color = '#ffb347';
+            msg.style.fontSize = '1.1rem';
+            msg.style.fontWeight = '600';
+            msg.style.textAlign = 'center';
+            msg.style.padding = '0.8rem';
+            msg.style.backgroundColor = 'rgba(255, 179, 71, 0.1)';
+            msg.style.borderRadius = '0.5rem';
+            msg.style.border = '1px solid rgba(255, 179, 71, 0.3)';
+            document.getElementById('webcam-section').scrollIntoView({behavior: 'smooth'});
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

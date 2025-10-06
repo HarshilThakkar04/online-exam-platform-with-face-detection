@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Result - {{ subject.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'studentapp/css/style.css' %}">
+    <style>
+        :root {
+            --primary: #388e3c;
+            --primary-dark: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-lighter: #66bb6a;
+            --bg1: #e8f5e9;
+            --bg2: #c8e6c9;
+            --bg3: #a5d6a7;
+            --card-bg-glass: rgba(255, 255, 255, 0.85);
+            --card-bg-glass-hover: rgba(255, 255, 255, 0.92);
+            --shadow: 0 8px 32px rgba(56, 142, 60, 0.15);
+            --shadow-hover: 0 12px 48px rgba(56, 142, 60, 0.25),
+              0 4px 24px rgba(56, 142, 60, 0.22);
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            font-family: 'Poppins', 'Inter', Arial, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* result page styles below */
+        .result-outer {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 2.5rem;
+        }
+        .result-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
+            text-align: center;
+            text-shadow: 0 2px 12px rgba(56, 142, 60, 0.3);
+        }
+        .result-card {
+            background: var(--card-bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 2rem 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        .score-alert {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(56, 142, 60, 0.15);
+        }
+        .result-table th, .result-table td {
+            vertical-align: middle;
+            font-size: 1rem;
+            color: var(--primary-dark);
+        }
+        .badge-success {
+            background: #36d1c4 !important;
+        }
+        .badge-danger {
+            background: #ef4444 !important;
+        }
+        .btn-another {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            border: none;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1.18rem;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(56, 142, 60, 0.3);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        .btn-another:hover, .btn-another:focus {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 24px rgba(56, 142, 60, 0.4), 0 2px 8px rgba(56, 142, 60, 0.6);
+            color: #fff;
+            text-decoration: none;
+        }
+        .top-right-buttons {
+            position: absolute;
+            top: 2px; /* Adjust as needed */
+            left: 0px;
+            right: 0px; /* Adjust as needed */
+            display: flex;
+            gap: 1000px; /* Space between buttons */
+        }
+        .center-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="result-outer">
+    <div class="result-title">{{ subject.name }} Test Result</div>
+    <div class="result-card">
+        <div class="text-center">
+            <div class="score-alert mb-4">
+                Your Score: <strong>{{ score }}</strong> / {{ total }}
+            </div>
+        </div>
+        <div class="center-buttons mb-4">
+            <a href="{% url 'test-subject-select' %}" class="btn btn-another btn-sm me-3" style="padding:0.5rem 1.3rem; font-size:1rem; border-radius:0.7rem; background: linear-gradient(90deg, #36d1c4 0%, #5b86e5 100%);">Take Another Test</a>
+            <a href="{% url 'exam-history' %}" class="btn btn-another btn-sm" style="padding:0.5rem 1.3rem; font-size:1rem; border-radius:0.7rem; background: linear-gradient(90deg, #36d1c4 0%, #5b86e5 100%);"><i class="fas fa-history me-2"></i>History</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered result-table">
+                <thead>
+                    <tr>
+                        <th>Question</th>
+                        <th>Your Answer</th>
+                        <th>Correct Answer</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in results %}
+                    <tr>
+                        <td style="max-width:350px;">{{ r.question.text }}</td>
+                        <td>
+                            {% for opt in r.question.options.all %}
+                                {% if opt.id|stringformat:'s' == r.selected %}
+                                    {{ opt.text }}
+                                {% endif %}
+                            {% empty %}N/A{% endfor %}
+                        </td>
+                        <td>{{ r.correct_option.text }}</td>
+                        <td>
+                            {% if r.is_correct %}
+                                <span class="badge badge-success">Correct</span>
+                            {% else %}
+                                <span class="badge badge-danger">Wrong</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

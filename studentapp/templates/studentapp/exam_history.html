@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Exam History - Student Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #388e3c;
+            --primary-dark: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-lighter: #66bb6a;
+            --bg1: #e8f5e9;
+            --bg2: #c8e6c9;
+            --bg3: #a5d6a7;
+            --card-bg-glass: rgba(255, 255, 255, 0.85);
+            --shadow: 0 8px 32px rgba(56, 142, 60, 0.15);
+        }
+        body {
+            font-family: 'Poppins', 'Inter', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: var(--primary-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+        .history-container {
+            max-width: 700px;
+            margin: 3rem auto 0 auto;
+            background: var(--card-bg-glass);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            padding: 2.5rem 2rem 2rem 2rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1.2rem;
+            text-align: center;
+            text-shadow: 0 4px 20px rgba(56, 142, 60, 0.4);
+        }
+        .exam-count {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: transparent;
+        }
+        th, td {
+            padding: 0.7rem 0.5rem;
+            text-align: center;
+        }
+        th {
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 1.08rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        tr {
+            border-bottom: 1px solid rgba(56, 142, 60, 0.2);
+        }
+        tr:last-child {
+            border-bottom: none;
+        }
+        td {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+        }
+        .fas.fa-history {
+            color: var(--primary);
+        }
+        .btn-another:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(56, 142, 60, 0.3);
+        }
+        .no-exams {
+            color: var(--primary);
+            text-align: center;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="history-container">
+        <div class="history-header text-center mb-2">
+            <i class="fas fa-history fa-2x mb-2"></i>
+            <h2 class="fw-bold d-inline-block ms-2">My Exam History</h2>
+            <div class="mt-2 mb-2" style="font-size:1.15rem; color: var(--primary);">
+                You have given <span style="color: var(--primary-dark); font-weight:600;">{{ attempts.count }}</span> exam{{ attempts.count|pluralize }}.
+            </div>
+            <a href="{% url 'test-subject-select' %}" class="btn btn-another btn-sm mt-1" style="padding:0.5rem 1.3rem; font-size:1rem; border-radius:0.7rem; background: linear-gradient(90deg, var(--primary-light) 0%, var(--primary-lighter) 100%); color: white; text-decoration: none; border: none; transition: all 0.3s ease;">Take Another Test</a>
+        </div>
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Total</th>
+                <th>Date</th>
+            </tr>
+            {% for attempt in attempts %}
+            <tr>
+                <td>{{ attempt.subject.name }}</td>
+                <td>{{ attempt.score }}</td>
+                <td>{{ attempt.total }}</td>
+                <td>{{ attempt.taken_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="no-exams">No exams taken yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html> 
